@@ -1,0 +1,39 @@
+[project]
+name = "solar-scanner"
+version = "1.1.0"
+description = "Offline-first PV panel serial-number field scanner"
+requires-python = ">=3.10"
+dependencies = [
+    "flet==0.86.5",
+    "flet-camera==0.86.5",
+    "flet-permission-handler==0.86.5",
+    "numpy>=2.2,<3",
+    "opencv-python>=5,<6",
+    "Pillow>=12.0,<13",
+    "reportlab>=5.0,<6",
+    "XlsxWriter>=3.2,<4",
+]
+
+[tool.flet]
+product = "SolarScanner"
+description = "Offline PV panel serial-number field scanner"
+org = "gr.solarscanner"
+permissions = ["camera"]
+
+[tool.flet.app]
+module = "Main"
+
+[tool.flet.android]
+extract_packages = ["cv2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

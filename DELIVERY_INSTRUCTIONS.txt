@@ -1,0 +1,35 @@
+SOLARSCANNER 1.1.0 - QUICK DELIVERY GUIDE
+==========================================
+
+ANDROID
+-------
+1. Send SolarScanner-Android.apk to the technician.
+2. Open the file on the Android phone.
+3. Allow installation from this source only if the phone asks for it.
+4. Open SolarScanner and allow Camera permission.
+
+WINDOWS - SECURITY-SAFE METHOD
+------------------------------
+1. Extract the complete SolarScanner-Windows-Setup.zip folder.
+2. Double-click INSTALL_WINDOWS.bat.
+3. The first start installs the official Python runtime and app libraries.
+4. Later starts: double-click run.bat.
+
+Do not move only one .bat file. Keep all extracted files together.
+An internet connection is needed only during the first Windows setup.
+
+DATA AND PRIVACY
+----------------
+- No real panel database is included in this delivery.
+- Each device creates its own local solar_tracker.db file.
+- Back up data from inside SolarScanner before changing computers or phones.
+
+WINDOWS EXE NOTE
+----------------
+SolarScanner-Windows.exe is also included as a portable build. Some managed
+Windows computers block new unsigned applications. Do not disable or bypass
+company security. Use INSTALL_WINDOWS.bat on those computers instead.
+
+SUPPORT
+-------
+Repository: https://github.com/sofiglitch/SolarScanner

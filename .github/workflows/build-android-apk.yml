@@ -1,0 +1,66 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/build-android-apk.yml"
+      - "Main.py"
+      - "barcode_decoder.py"
+      - "database.py"
+      - "geo_layout.py"
+      - "pyproject.toml"
+      - "reporting.py"
+      - "requirements.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install Flet build tooling
+        run: python -m pip install --upgrade "flet[all]==0.86.5"
+
+      - name: Build release APK
+        run: >-
+          flet build apk .
+          --output dist/android
+          --python-version 3.13
+          --yes
+          --no-rich-output
+          -v
+
+      - name: Verify APK output
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t apks < <(find dist/android -type f -name '*.apk' -print)
+          if (( ${#apks[@]} == 0 )); then
+            echo "No APK was produced." >&2
+            exit 1
+          fi
+          printf 'APK: %s\n' "${apks[@]}"
+          sha256sum "${apks[@]}"
+
+      - name: Upload SolarScanner APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SolarScanner-Android
+          path: dist/android/**/*.apk
+          if-no-files-found: error
+          retention-days: 90

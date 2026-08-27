@@ -1,0 +1,5 @@
+-r requirements.txt
+
+# Optional native decoder for Windows/macOS/Linux camera images.
+# Android packages need an Android wheel, which zxing-cpp does not publish.
+zxing-cpp>=3.1,<4
